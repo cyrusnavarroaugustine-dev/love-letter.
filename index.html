@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MADE BY: ANDRO</title>
+
+<style>
+:root{
+    --glass-bg: rgba(255,255,255,0.18);
+    --glass-border: rgba(255,255,255,0.35);
+    --glow: 0 0 40px rgba(160,220,255,0.45);
+}
+
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    background:url("https://wallpaperaccess.com/full/5630550.png") center/cover no-repeat;
+}
+
+#dim{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+    opacity:0;
+    pointer-events:none;
+    transition:.8s;
+    z-index:2;
+}
+#dim.show{opacity:1;}
+
+.particle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:rgba(255,255,255,.7);
+    border-radius:50%;
+    animation:float 14s linear infinite;
+    z-index:3;
+}
+@keyframes float{
+    from{transform:translateY(100vh);opacity:0;}
+    10%{opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+.blue-flower{
+    position:absolute;
+    width:140px;
+    opacity:.7;
+    z-index:1;
+}
+.blue-left{left:-30px;top:50%;transform:translateY(-50%);}
+.blue-right{right:-30px;top:50%;transform:translateY(-50%) scaleX(-1);}
+
+.character{position:absolute;width:120px;z-index:4;}
+.char-top-left{top:60px;left:20px;}
+.char-top-right{top:60px;right:20px;transform:scaleX(-1);}
+.char-bottom-left{bottom:30px;left:10px;}
+.char-bottom-right{bottom:30px;right:10px;transform:scaleX(-1);}
+
+.envelope{width:260px;transition:.4s;z-index:4;}
+.envelope:hover{transform:scale(1.1);}
+
+.card{
+    position:relative;
+    padding:50px;
+    max-width:650px;
+    max-height:75vh;
+    overflow-y:auto;
+    border-radius:26px;
+    background:var(--glass-bg);
+    backdrop-filter:blur(18px);
+    border:1px solid var(--glass-border);
+    box-shadow:var(--glow);
+    color:#111;
+    line-height:1.6;
+    opacity:0;
+    transform:scale(.65);
+    transition:1s;
+    z-index:5;
+}
+.card.show{opacity:1;transform:scale(1);}
+.card.show::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:26px;
+    box-shadow:0 0 60px rgba(180,230,255,.5);
+    animation:pulse 3s infinite alternate;
+    pointer-events:none;
+}
+@keyframes pulse{from{opacity:.3;}to{opacity:.7;}}
+
+.pink-flower{position:absolute;width:110px;opacity:0;transition:1s;z-index:5;}
+.card.show .pink-flower{opacity:1;}
+.flower-top-left{top:-40px;left:-40px;}
+.flower-top-right{top:-40px;right:-40px;transform:scaleX(-1);}
+.flower-bottom-left{bottom:-40px;left:-40px;}
+.flower-bottom-right{bottom:-40px;right:-40px;transform:scaleX(-1);}
+
+#text{white-space:pre-wrap;}
+#text::after{content:"|";animation:blink 1s infinite;}
+#text.done::after{content:"";}
+@keyframes blink{50%{opacity:0;}}
+
+#clickText{
+    position:absolute;
+    top:-50px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Brush Script MT', cursive;
+    font-size:24px;
+    color:#fff;
+    text-shadow:1px 1px 2px rgba(0,0,0,0.4);
+    z-index:4;
+    white-space:nowrap;
+}
+
+#arrow{
+    position:absolute;
+    top:-20px;
+    left:50%;
+    transform:translateX(-50%) rotate(90deg);
+    font-size:32px;
+    animation:bounce 1s infinite alternate;
+    z-index:4;
+}
+@keyframes bounce{
+    to{transform:translateX(-50%) translateY(10px) rotate(90deg);}
+}
+
+#exitBtn{
+    position:absolute;
+    top:10px;
+    right:15px;
+    font-size:24px;
+    cursor:pointer;
+    color:#fff;
+    background:rgba(0,0,0,0.25);
+    border-radius:50%;
+    width:32px;
+    height:32px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:6;
+}
+
+@media(max-width:600px){
+    .character{width:80px;}
+    .blue-flower{width:90px;}
+    .pink-flower{width:80px;}
+    .card{padding:25px;}
+    #clickText{font-size:18px;top:-40px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="dim"></div>
+
+<script>
+for(let i=0;i<30;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDelay=Math.random()*14+"s";
+    document.body.appendChild(p);
+}
+</script>
+
+<img src="https://clipground.com/images/clipart-small-flowers-18.png" class="blue-flower blue-left">
+<img src="https://clipground.com/images/clipart-small-flowers-18.png" class="blue-flower blue-right">
+
+<img src="https://tse1.explicit.bing.net/th/id/OIP.zCYS7p-GG-g90dBvgVoMSAHaHa?w=720&h=720&rs=1&pid=ImgDetMain&o=7&rm=3" class="character char-top-left">
+<img src="https://tse1.explicit.bing.net/th/id/OIP.zCYS7p-GG-g90dBvgVoMSAHaHa?w=720&h=720&rs=1&pid=ImgDetMain&o=7&rm=3" class="character char-top-right">
+<img src="https://tse1.explicit.bing.net/th/id/OIP.zCYS7p-GG-g90dBvgVoMSAHaHa?w=720&h=720&rs=1&pid=ImgDetMain&o=7&rm=3" class="character char-bottom-left">
+<img src="https://tse1.explicit.bing.net/th/id/OIP.zCYS7p-GG-g90dBvgVoMSAHaHa?w=720&h=720&rs=1&pid=ImgDetMain&o=7&rm=3" class="character char-bottom-right">
+
+<div onclick="openLetter()" style="cursor:pointer;z-index:4;position:relative;">
+    <div id="clickText">Hiii Click Mee</div>
+    <div id="arrow">➤</div>
+    <img src="https://static.vecteezy.com/system/resources/previews/018/599/342/original/cartoon-envelope-love-message-simple-illustration-isolated-vector.jpg" class="envelope" id="envelope">
+</div>
+
+<div class="card" id="card">
+    <div id="exitBtn">✖</div>
+    <img src="https://clipground.com/images/pink-flower-clip-art.png" class="pink-flower flower-top-left">
+    <img src="https://clipground.com/images/pink-flower-clip-art.png" class="pink-flower flower-top-right">
+    <img src="https://clipground.com/images/pink-flower-clip-art.png" class="pink-flower flower-bottom-left">
+    <img src="https://clipground.com/images/pink-flower-clip-art.png" class="pink-flower flower-bottom-right">
+    <div id="text"></div>
+</div>
+
+<script>
+const message = `Hello bading!! I just want to confess my feelings for you since November. Yes, I’ve liked you since November, and at first I thought it was just a simple crush. Pero habang tumatagal, it started to feel more serious. 
+
+I even tried to ignore it before, kasi may narinig ako na baka may boyfriend ka, so I told myself to stop. But honestly, I couldn’t. 
+
+I like you because you’re genuinely kind. You’re just naturally nice and soft, and every time I see you—or even just catch myself looking at you—there’s this calm and happy feeling. 
+
+I’m not saying this to pressure you or make things awkward. I just don’t want to keep it to myself anymore. Ayoko magkaroon ng what ifs. 
+
+Whatever your situation is right now, I respect that. I just wanted to tell you the truth about how I feel. 
+
+If it’s not the same for you, that’s okay. I just want to confess my feelings because you deserve honesty. 
+
+I really like you, and thank you for being someone who made my days a little brighter. ❤️
+
+
+                                                                                                       -ANDRO`;
+
+let i=0, opened=false;
+const envelope=document.getElementById("envelope");
+const clickText=document.getElementById("clickText");
+const arrow=document.getElementById("arrow");
+const card=document.getElementById("card");
+const textDiv=document.getElementById("text");
+
+function typeText(){
+    if(i<message.length){
+        textDiv.innerHTML+=message.charAt(i++);
+        card.scrollTop=card.scrollHeight;
+        setTimeout(typeText,25);
+    }else{
+        textDiv.classList.add("done");
+    }
+}
+
+function openLetter(){
+    if(opened)return;
+    opened=true;
+    envelope.style.display="none";
+    clickText.style.display="none";
+    arrow.style.display="none";
+    document.getElementById("dim").classList.add("show");
+    card.classList.add("show");
+    setTimeout(typeText,600);
+}
+
+document.getElementById("exitBtn").addEventListener("click",()=>{
+    card.classList.remove("show");
+    document.getElementById("dim").classList.remove("show");
+    envelope.style.display="block";
+    clickText.style.display="block";
+    arrow.style.display="block";
+    textDiv.innerHTML="";
+    textDiv.classList.remove("done");
+    i=0;
+    opened=false;
+});
+</script>
+
+</body>
+</html>
